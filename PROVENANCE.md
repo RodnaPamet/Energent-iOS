@@ -7,7 +7,7 @@ Files that came from our other repositories. Made from `provenance/manifest.json
 
 | File | Source | Commit | Verdict | What changed |
 |---|---|---|---|---|
-| `.github/scripts/pick-simulator.py` | `RodnaPamet/agrent-ios: .github/scripts/pick-simulator.py` | `3984c0100888` | port | Unchanged |
+| `.github/scripts/pick-simulator.py` | `RodnaPamet/agrent-ios: .github/scripts/pick-simulator.py` | `3984c0100888` | adapt | Leaves out runtimes made for one device |
 | `.github/workflows/ci.yml` | `RodnaPamet/agrent-ios: .github/workflows/ci.yml` | `3984c0100888` | adapt | Two jobs; the guards moved to scripts/guards.py |
 | `Packages/Sources/CoreKit/AppVersion.swift` | `RodnaPamet/agrent-ios: Agrent/Core/AppVersion.swift` | `3984c0100888` | port | Comments shortened |
 | `Packages/Sources/CoreKit/ClientHeader.swift` | `RodnaPamet/agrent-ios: Agrent/API/ClientHeader.swift` | `3984c0100888` | adapt | New header names; the contract starts at 1 |

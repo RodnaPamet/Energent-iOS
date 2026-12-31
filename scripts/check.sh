@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-python3 scripts/tests/test_guards.py
+python3 -m unittest discover -s scripts/tests
 python3 scripts/guards.py
 python3 scripts/provenance.py render --check
 

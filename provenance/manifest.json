@@ -222,8 +222,8 @@
       "source": ".github/scripts/pick-simulator.py",
       "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
       "sha256": "045828394c553f2622a8277b0621a13156f12a878c8c26d3ae5874adf0c5ba3a",
-      "verdict": "port",
-      "change": "Unchanged"
+      "verdict": "adapt",
+      "change": "Leaves out runtimes made for one device"
     },
     {
       "target": ".github/workflows/ci.yml",

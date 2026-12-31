@@ -13,7 +13,7 @@
 ```sh
 scripts/check.sh                          # everything CI checks; the package tests need a Mac with Xcode
 python3 scripts/guards.py                 # checks of the source tree, on any machine
-python3 scripts/tests/test_guards.py      # the guards catch what is planted
+python3 -m unittest discover -s scripts/tests   # the guards catch what is planted
 python3 scripts/provenance.py drift       # copied files that changed at their source
 scripts/scan-secrets.sh                   # passwords and keys in the whole Git history (Linux)
 ```

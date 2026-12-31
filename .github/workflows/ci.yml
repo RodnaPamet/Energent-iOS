@@ -21,7 +21,7 @@ jobs:
         with:
           persist-credentials: false
       - name: The guards catch what is planted
-        run: python3 scripts/tests/test_guards.py
+        run: python3 -m unittest discover -s scripts/tests
       - name: Guards
         run: python3 scripts/guards.py
       - name: The provenance page matches its manifest
