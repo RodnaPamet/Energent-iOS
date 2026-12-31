@@ -69,10 +69,11 @@ jobs:
           queries: security-extended
       - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 
-  # Swift is read while it compiles, so this one needs a Mac.
+  # Swift is read while it compiles, so this one needs a Mac. CodeQL cannot do
+  # that on macOS 27 yet; the tests in ci.yml do run there.
   codeql-swift:
     name: Code analysis (Swift)
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 45
     permissions:
       contents: read
@@ -83,7 +84,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Select Xcode
-        run: .github/scripts/select-xcode.sh
+        run: .github/scripts/select-xcode.sh 26
       - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: swift

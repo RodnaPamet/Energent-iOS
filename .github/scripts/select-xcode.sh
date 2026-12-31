@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# The newest released Xcode on the image; App Store Connect refuses betas.
+# The newest released Xcode on the image, or the newest of one major version:
+#   select-xcode.sh [26]
+# App Store Connect refuses betas.
 set -euo pipefail
-for app in $(ls -d /Applications/Xcode_*.app | sort -Vr); do
+for app in $(ls -d /Applications/Xcode_${1:-}*.app | sort -Vr); do
   case "$(realpath "$app")" in *[Bb]eta*|*_[Rr][Cc]*) continue ;; esac
   echo "DEVELOPER_DIR=$app/Contents/Developer" >> "$GITHUB_ENV"
   echo "Selected $(realpath "$app")"
