@@ -1,0 +1,13 @@
+[
+  {
+    "name": "sentry-cocoa",
+    "url": "https://github.com/getsentry/sentry-cocoa",
+    "version": "9.32.0",
+    "revision": "4e1e4ba9ce329f91ad6bfb63bab6da576a3f348c",
+    "licence": "MIT",
+    "use": "Crash reports. Joins the app target in a later step of 1.4; not installed yet",
+    "evidence": "LICENSE.md at that revision, read on the date below",
+    "checkedBy": "Claude Code session, 1.4",
+    "checkedOn": "2026-12-31"
+  }
+]

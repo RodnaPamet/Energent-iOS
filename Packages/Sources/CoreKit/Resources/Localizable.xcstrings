@@ -1,0 +1,30 @@
+{
+  "sourceLanguage" : "bg",
+  "strings" : {
+    "language.name.bg" : {
+      "comment" : "The name of the Bulgarian language, in the language switch. Written in Bulgarian in both languages.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Български" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Български" } }
+      }
+    },
+    "language.name.en" : {
+      "comment" : "The name of the English language, in the language switch. Written in English in both languages.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "English" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "English" } }
+      }
+    },
+    "error.unknown" : {
+      "comment" : "Shown when something failed and nothing more is known.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Нещо се обърка. Опитайте отново." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Something went wrong. Please try again." } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

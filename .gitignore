@@ -1,0 +1,15 @@
+Energent.xcodeproj/
+Energent.xcworkspace/
+Energent/Info.plist
+Energent/Energent.entitlements
+
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult
+*.log
+__pycache__/
+.DS_Store
+.claude/

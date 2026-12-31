@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  guards:
+    name: Guards
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: The guards catch what is planted
+        run: python3 scripts/tests/test_guards.py
+      - name: Guards
+        run: python3 scripts/guards.py
+      - name: The provenance page matches its manifest
+        run: python3 scripts/provenance.py render --check
+
+  test:
+    name: Build and test
+    # GitHub's image with Xcode 27, as agrent-ios uses it.
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The newest released Xcode on the image; App Store Connect refuses betas.
+      - name: Select Xcode
+        run: |
+          for app in $(ls -d /Applications/Xcode_*.app | sort -Vr); do
+            case "$(realpath "$app")" in *[Bb]eta*|*_[Rr][Cc]*) continue ;; esac
+            echo "DEVELOPER_DIR=$app/Contents/Developer" >> "$GITHUB_ENV"
+            echo "Selected $(realpath "$app")"
+            break
+          done
+      - name: Build, test and scan
+        run: |
+          xcodebuild -version | tee -a "$GITHUB_STEP_SUMMARY"
+          BUILD_DIR="$RUNNER_TEMP/build" scripts/check.sh | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - name: Keep the results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs
+          path: ${{ runner.temp }}/build/*.log
+          retention-days: 7

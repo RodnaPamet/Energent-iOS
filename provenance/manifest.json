@@ -1,0 +1,247 @@
+{
+  "files": [
+    {
+      "target": "Packages/Sources/CoreKit/CompanyPath.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/API/FarmPath.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "c18e1de85f52eb672afdfa2059acc7238c771f55f74ff286f482cb16fad873b4",
+      "verdict": "adapt",
+      "change": "Company for farm; the company is always named by the caller; the slug is encoded"
+    },
+    {
+      "target": "Packages/Sources/CoreKit/URLEscape.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/API/URLEscape.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "1c288fe05b1a72fb3a2bcc91b94e83fbc57f64e41c6dbfb344675eb3fee14ee4",
+      "verdict": "port",
+      "change": "Comments shortened"
+    },
+    {
+      "target": "Packages/Sources/CoreKit/ClientHeader.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/API/ClientHeader.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "9ba86ceb30a773afc219a94e9e82d95c498023f36bc860b9b1d0e512cde11f40",
+      "verdict": "adapt",
+      "change": "New header names; the contract starts at 1"
+    },
+    {
+      "target": "Packages/Sources/CoreKit/WireDecimal.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/API/WireDecimal.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "fb6099fa0e1dc04d67e181ea7e1253f7ccd30ac731f449d8e1a3b9f70d524eaa",
+      "verdict": "adapt",
+      "change": "Writing for a person moves to DesignKit; the whole text is checked when decoding too"
+    },
+    {
+      "target": "Packages/Sources/CoreKit/PagedResponse.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/API/PagedResponse.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "1f0f1783bdd3fe343cb891f3048375cb2de5592bda13ecde9594034637dcc975",
+      "verdict": "port",
+      "change": "Comments shortened"
+    },
+    {
+      "target": "Packages/Sources/CoreKit/WireDate.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/Design/BgDate.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "4f3f16c24f2d26bbcf6dac6bbc4f21a12188ab22d03d4822bb27271ae8ca2b86",
+      "verdict": "adapt",
+      "change": "Only reading and writing for the wire; a day is three numbers and starts in Sofia"
+    },
+    {
+      "target": "Packages/Sources/CoreKit/LoadState.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/Core/LoadState.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "debdaded53af53602300f3826c14d616bc2c0bfe19a260f1bac573f635cff840",
+      "verdict": "adapt",
+      "change": "A longest age for every kept value, and the state out of date"
+    },
+    {
+      "target": "Packages/Sources/CoreKit/LenientEnum.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/Core/LenientEnum.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "0503dd1754fb53024b45830dd526ae58a4183d6756cc4cd7b4910364d87c194f",
+      "verdict": "port",
+      "change": "Comments shortened"
+    },
+    {
+      "target": "Packages/Sources/CoreKit/KeyedAttempt.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/Core/KeyedAttempt.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "01793f655775083735e36876d7404ea6214e6bcd96b1b8fd5d6bd53d089ed6cf",
+      "verdict": "port",
+      "change": "Comments shortened"
+    },
+    {
+      "target": "Packages/Sources/CoreKit/WriteOutcome.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/Core/WriteOutcome.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "2ab2e863323b5cdfde250a821f7253da45fe500212080f8925c43738b5a31fe9",
+      "verdict": "port",
+      "change": "Comments shortened"
+    },
+    {
+      "target": "Packages/Sources/CoreKit/AppVersion.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/Core/AppVersion.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "deff7539145dcd90595b9dd223a486b221f7dec4831187ab12498ffd9bac9f51",
+      "verdict": "port",
+      "change": "Comments shortened"
+    },
+    {
+      "target": "Packages/Sources/CoreKit/NoURLCache.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/Core/NoURLCache.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "2b79b8246584213a74d979af04b5d8d0cf3b2033154de1902878e8caa56604a5",
+      "verdict": "adapt",
+      "change": "Map tiles left out"
+    },
+    {
+      "target": "Packages/Sources/CoreKit/Log.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/Diagnostics/Log.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "69534c5d50232002ccd68b6607205f7bd00453345c431d334dce4980ab1c35c0",
+      "verdict": "adapt",
+      "change": "New subsystem; the parts about requests and errors come with the client"
+    },
+    {
+      "target": "Packages/Sources/TestSeamKit/UITestSeam.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/Debug/UITestSeam.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "154be683aba6b690724dc0c1786c6e4f77d81a59995d7524758bcc0351b12fa8",
+      "verdict": "adapt",
+      "change": "New arguments; only the switch and the no-signal mode"
+    },
+    {
+      "target": "Packages/Sources/TestSeamKit/FixtureURLProtocol.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/Debug/FixtureURLProtocol.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "c6643bf1f76d5cc4c5db137223fd8dcafe06acefe850bc4cc4557b1a033cf9d7",
+      "verdict": "adapt",
+      "change": "The app supplies the catalogue"
+    },
+    {
+      "target": "Packages/Sources/TestSeamKit/FixtureCatalogue.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Agrent/Debug/FixtureCatalogue.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "2a77291c2254b3e15f66b79982c84301559b1eb45f9405310f92a42741b4f4b1",
+      "verdict": "pattern",
+      "change": "Written new: a type the app fills, and the decision about an answer"
+    },
+    {
+      "target": "Packages/Tests/CoreKitTests/CompanyPathTests.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Tests/PathEncodingTests.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "930b385ea88a44c747dcf8e8da826caf47d0e444e44dccb977817fa4c830d049",
+      "verdict": "pattern",
+      "change": "Written new for these paths"
+    },
+    {
+      "target": "Packages/Tests/CoreKitTests/ClientHeaderTests.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Tests/ClientHeaderTests.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "ae6b1473c12a6895f6c5d6e880ddcc77eaf0959023b170f68965a5e5da8739f4",
+      "verdict": "adapt",
+      "change": "The scan for unstamped requests is in scripts/guards.py"
+    },
+    {
+      "target": "Packages/Tests/CoreKitTests/ClientHeaderTests.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Tests/AppVersionTests.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "d6b92cc1fd2fb1b90e7d129355f53cd13823da8eeb1b2ce9263e0cb4c881564d",
+      "verdict": "adapt",
+      "change": "Shortened"
+    },
+    {
+      "target": "Packages/Tests/CoreKitTests/ClientHeaderTests.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Tests/NoURLCacheTests.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "ffcefdc5580f8a498666fa80de606e77175360cad6969a8b25f3a75eb8047764",
+      "verdict": "pattern",
+      "change": "Written new"
+    },
+    {
+      "target": "Packages/Tests/CoreKitTests/WireDecimalTests.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Tests/WireDecimalTests.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "b754b121044d2fff95638d0a960c2469b7efa00d9206d6c0fc5a12d640806aaf",
+      "verdict": "adapt",
+      "change": "Without the display tests; more unreadable texts"
+    },
+    {
+      "target": "Packages/Tests/CoreKitTests/PagedResponseTests.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Tests/PagedResponseTests.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "0f380d1bd46af47bb3e9b801b8aa502544e73805340ea44df9a54b2c9a9f1574",
+      "verdict": "adapt",
+      "change": "Without the journal"
+    },
+    {
+      "target": "Packages/Tests/CoreKitTests/TimeTests.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Tests/InstantParsingTests.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "6031439e2ae0c39615f54662d25ef9529ed0bd2a45a18f12dab90aa0c0b13264",
+      "verdict": "adapt",
+      "change": "Tests of days, clock changes and age are new"
+    },
+    {
+      "target": "Packages/Tests/TestSeamKitTests/FixtureSeamTests.swift",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": "Tests/FixtureSeamTests.swift",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "0b2eb67a6f58826c72e919bfe71d5e0a2ce94af08ec42077f611b2a4074c8da2",
+      "verdict": "pattern",
+      "change": "Written new"
+    },
+    {
+      "target": ".github/scripts/pick-simulator.py",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": ".github/scripts/pick-simulator.py",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "045828394c553f2622a8277b0621a13156f12a878c8c26d3ae5874adf0c5ba3a",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": ".github/workflows/ci.yml",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": ".github/workflows/ci.yml",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "3c9fa924def45e77a189785bd029b18a22eccf3ac21d6880e190594bfc572caa",
+      "verdict": "adapt",
+      "change": "Two jobs; the guards moved to scripts/guards.py"
+    },
+    {
+      "target": "scripts/guards.py",
+      "repository": "RodnaPamet/agrent-ios",
+      "source": ".github/workflows/ci.yml",
+      "commit": "3984c010088879c0e443195161d3a40a9a9acc3e",
+      "sha256": "3c9fa924def45e77a189785bd029b18a22eccf3ac21d6880e190594bfc572caa",
+      "verdict": "adapt",
+      "change": "The guards of the workflow as one tested script, widened to packages"
+    }
+  ]
+}
