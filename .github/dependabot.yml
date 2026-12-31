@@ -1,0 +1,11 @@
+# Every action is pinned to a commit; this keeps the pins from growing old. The
+# app has no outside Swift package yet. The first one adds its own entry here.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

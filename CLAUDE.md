@@ -15,8 +15,11 @@ scripts/check.sh                          # everything CI checks; the package te
 python3 scripts/guards.py                 # checks of the source tree, on any machine
 python3 scripts/tests/test_guards.py      # the guards catch what is planted
 python3 scripts/provenance.py drift       # copied files that changed at their source
+scripts/scan-secrets.sh                   # passwords and keys in the whole Git history (Linux)
 ```
 Without Xcode the package tests do not run, and `check.sh` says so and exits with 3. Never report them as passed on the strength of anything but a run.
+
+Every pull request also runs `.github/workflows/security.yml`: secrets in the whole history, new dependencies with known weaknesses, and CodeQL over Swift, Python and the workflows. Repair a finding; never switch a check off to get past it.
 
 You are building **Energent**, a Bulgarian iPhone app and its server for owners of solar and wind plants. Repositories: `energent-web` (Next.js, TypeScript, Prisma, Postgres, Valkey, BullMQ) and `energent-ios` (SwiftUI, iOS 17, Swift 6). Reference repositories, read only: `agri-saas`, `agrent-ios`, `islestone`, `inflect-compliance`.
 

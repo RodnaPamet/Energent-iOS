@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: The guards catch what is planted
         run: python3 scripts/tests/test_guards.py
       - name: Guards
@@ -32,15 +34,10 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # The newest released Xcode on the image; App Store Connect refuses betas.
+        with:
+          persist-credentials: false
       - name: Select Xcode
-        run: |
-          for app in $(ls -d /Applications/Xcode_*.app | sort -Vr); do
-            case "$(realpath "$app")" in *[Bb]eta*|*_[Rr][Cc]*) continue ;; esac
-            echo "DEVELOPER_DIR=$app/Contents/Developer" >> "$GITHUB_ENV"
-            echo "Selected $(realpath "$app")"
-            break
-          done
+        run: .github/scripts/select-xcode.sh
       - name: Build, test and scan
         run: |
           xcodebuild -version | tee -a "$GITHUB_STEP_SUMMARY"
