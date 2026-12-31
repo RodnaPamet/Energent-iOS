@@ -18,14 +18,23 @@ log=$build/test.log
 device=${SIMULATOR:-$(.github/scripts/pick-simulator.py)}
 mkdir -p "$build"
 
-(cd Packages && xcodebuild test -scheme EnergentKits-Package -destination "id=$device" \
-  -derivedDataPath "$build" -resultBundlePath "$build/tests-$(date +%s).xcresult") > "$log" 2>&1 \
-  || { grep -E 'error:|failed' "$log" | head -40; tail -40 "$log"; exit 1; }
+# Built first, then the simulator started and waited for, then one package after
+# another. All at once, a test runner sometimes hung before its first test.
+run() {
+  (cd Packages && xcodebuild "$@" -scheme EnergentKits-Package -destination "id=$device" \
+    -derivedDataPath "$build") >> "$log" 2>&1 \
+    || { grep -E 'error:|failed|encountered an error' "$log" | head -40; tail -40 "$log"; exit 1; }
+}
+: > "$log"
+run build-for-testing
+xcrun simctl bootstatus "$device" -b > "$build/boot.log" 2>&1 || { tail -20 "$build/boot.log"; exit 1; }
+run test-without-building -parallel-testing-enabled NO -resultBundlePath "$build/tests-$(date +%s).xcresult"
 
-# A suite that collects nothing is green too, so the count is part of the result.
-count=$(grep -oE 'Executed [0-9]+ tests?' "$log" | grep -oE '[0-9]+' | sort -n | tail -1)
-[ "${count:-0}" -gt 0 ] || { echo "::error::no test ran"; exit 1; }
-echo "Tests run: $count"
+# Every test that is written must have run: a package that collects nothing is green too.
+written=$(grep -rhE '^ *(@MainActor )?func test' Packages/Tests | wc -l | tr -d ' ')
+count=$(grep -cE "^Test Case .* passed" "$log" || true)
+echo "Tests run: $count of $written"
+[ "$written" -gt 0 ] && [ "$count" -eq "$written" ] || { echo "::error::not every test ran"; exit 1; }
 
 warnings=$(grep -oE '[A-Za-z0-9_+/.-]+\.swift:[0-9]+:[0-9]+: warning: .*' "$log" | sort -u || true)
 [ -z "$warnings" ] || { echo "::error::warnings are not allowed:"; echo "$warnings"; exit 1; }
